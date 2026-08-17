@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QWEEN AUTO — авто из Азии под ключ</title>
+  <style>
+    :root {
+      --primary: #1a1a1a;
+      --bg: #ffffff;
+      --accent: #d3d3d3;
+      --text: #333333;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+
+    /* Header */
+    header { padding: 1.25rem 0; border-bottom: 1px solid var(--accent); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; }
+    
+    /* Логотип: если есть картинка — будет картинка, если нет — останется текст */
+    .logo-text {
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      font-size: 1.3rem;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .logo-img-link { display: block; }
+    .logo-img {
+      height: 200px;
+      width: auto;
+      display: block;
+    }
+
+    .header-nav a { margin-left: 1.5rem; color: var(--primary); font-weight: 500; }
+    .header-nav a:hover { color: #000; }
+
+    /* Hero — фон + затемнение */
+    .hero {
+      position: relative;
+      padding: 4rem 0;
+      text-align: center;
+      /* Сюда подставляется твоё фоновое фото */
+      background-image: url('hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      min-height: 550px;
+      overflow: hidden;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+    .hero p {
+      font-size: 1.125rem;
+      color: #f0f0f0;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #000; }
+
+    /* Steps */
+    .steps { padding: 4rem 0; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .step-card {
+      border: 1px solid var(--accent);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      background: #fff;
+    }
+    .step-card h3 { margin-bottom: 0.5rem; color: var(--primary); }
+    .step-card p { color: #555; font-size: 0.95rem; }
+
+    /* Advantages */
+    .advantages { padding: 4rem 0; background: #f9f9f9; }
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .adv-item { text-align: center; }
+    .adv-item h3 { color: var(--primary); margin-bottom: 0.5rem; }
+    .adv-item p { color: #555; font-size: 0.95rem; }
+
+    /* Catalog */
+    .catalog { padding: 4rem 0; }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .car-card {
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .car-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #f5f5f5;
+    }
+    .car-card-body { padding: 1rem; }
+    .car-card-title {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--primary);
+    }
+    .car-card-price {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .car-card-specs {
+      font-size: 0.85rem;
+      color: #555;
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+    }
+    .car-card-btn {
+      width: 100%;
+      padding: 0.6rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .car-card-btn:hover { background: #000; }
+
+    /* Form */
+    .contact { padding: 4rem 0; }
+    .form-wrapper { max-width: 500px; margin: 0 auto; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.375rem;
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.625rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .checkbox-group input { width: auto; }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--accent);
+      text-align: center;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; gap: 1rem; }
+      .header-nav a { margin: 0 0.75rem; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <!-- Если у тебя есть logo.png — раскомментируй блок с img и закомментируй .logo-text -->
+      <a href="#" class="logo-img-link">
+        <img src="logo.png" alt="QWEEN AUTO" class="logo-img" />
+      </a>
+      <span class="logo-text">QWEEN AUTO</span>
+      <!-- Конец блока логотипа -->
+
+      <nav class="header-nav">
+        <a href="#how-it-works">Как работаем</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero с фоном и затемнением -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <h1>Авто из Китая, Кореи и Японии под ключ</h1>
+      <p>Прозрачные этапы, аукционные листы, доставка и растаможка. Подберем авто под ваш бюджет.</p>
+      <a href="#contacts" class="btn">Подобрать авто</a>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="steps">
+    <div class="container">
+      <h2 style="text-align:center; margin-bottom:2rem; color:var(--primary);">Как мы работаем</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <h3>1. Подбор</h3>
+          <p>Вы говорите бюджет, пожелания и сроки — мы присылаем варианты с фото, аукционными листами и отчетами.</p>
+        </div>
+        <div class="step-card">
+          <h3>2. Проверка</h3>
+          <p>Проверяем авто по VIN, истории ДТП, аукционному листу, делаем фото/видео осмотр.</p>
+        </div>
+        <div class="step-card">
+          <h3>3. Выкуп</h3>
+          <p>Выкупаем авто на аукционе или у дилера, фиксируем стоимость доставки и растаможки.</p>
+        </div>
+        <div class="step-card">
+          <h3>4. Доставка и выдача</h3>
+          <p>Доставляем авто в РФ, проходим растаможку, передаем авто вам с полным пакетом документов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="advantages">
+    <div class="container">
+      <h2 style="text-align:center; margin-bottom:2rem; color:var(--primary);">Наши преимущества</h2>
+      <div class="advantages-grid">
+        <div class="adv-item">
+          <h3>Прозрачные этапы</h3>
+          <p>Вы видите каждый шаг и стоимость — никаких сюрпризов.</p>
+        </div>
+        <div class="adv-item">
+          <h3>Аукционные листы</h3>
+          <p>Для авто из Японии и Кореи — всегда предоставляем оригинал.</p>
+        </div>
+        <div class="adv-item">
+          <h3>Фото/видео осмотр</h3>
+          <p>Присылаем детальные фото и видео до выкупа.</p>
+        </div>
+        <div class="adv-item">
+          <h3>Фиксированная стоимость</h3>
+          <p>Стоимость доставки и растаможки фиксируется заранее.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="catalog">
+    <div class="container">
+      <h2 style="text-align:center; margin-bottom:2rem; color:var(--primary);">Популярные авто</h2>
+      <div class="catalog-grid">
+        <!-- Карточка 1 -->
+        <article class="car-card">
+          <img src="car1.jpg" alt="Toyota Camry 2020" onerror="this.src='https://via.placeholder.com/400x225?text=Авто+из+Азии'" />
+          <div class="car-card-body">
+            <h3 class="car-card-title">Toyota Camry 2020</h3>
+            <div class="car-card-price">от 2 450 000 ₽</div>
+            <div class="car-card-specs">
+              <div>Пробег: 35 000 км</div>
+              <div>Объем: 2.5 л</div>
+              <div>Страна: Япония</div>
+            </div>
+            <button class="car-card-btn">Подробнее</button>
+          </div>
+        </article>
+        <!-- Карточка 2 -->
+        <article class="car-card">
+          <img src="car2.jpg" alt="Kia K5 2021" onerror="this.src='https://via.placeholder.com/400x225?text=Авто+из+Азии'" />
+          <div class="car-card-body">
+            <h3 class="car-card-title">Kia K5 2021</h3>
+            <div class="car-card-price">от 2 600 000 ₽</div>
+            <div class="car-card-specs">
+              <div>Пробег: 28 000 км</div>
+              <div>Объем: 2.0 л</div>
+              <div>Страна: Корея</div>
+            </div>
+            <button class="car-card-btn">Подробнее</button>
+          </div>
+        </article>
+        <!-- Карточка 3 -->
+        <article class="car-card">
+          <img src="car3.jpg" alt="Geely Coolray 2022" onerror="this.src='https://via.placeholder.com/400x225?text=Авто+из+Азии'" />
+          <div class="car-card-body">
+            <h3 class="car-card-title">Geely Coolray 2022</h3>
+            <div class="car-card-price">от 2 100 000 ₽</div>
+            <div class="car-card-specs">
+              <div>Пробег: 12 000 км</div>
+              <div>Объем: 1.5 л</div>
+              <div>Страна: Китай</div>
+            </div>
+            <button class="car-card-btn">Подробнее</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="contact">
+    <div class="container form-wrapper">
+      <h2 style="text-align:center; margin-bottom:1.5rem; color:var(--primary);">Оставьте заявку</h2>
+      <form action="#" method="POST">
+        <div class="form-group">
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" required placeholder="Иван Иванов" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 000-00-00" />
+        </div>
+        <div class="form-group">
+          <label for="budget">Бюджет (руб.)</label>
+                  <input type="number" id="budget" name="budget" placeholder="Например, 2500000" />
+        </div>
+        <div class="form-group">
+          <label for="country">Страна</label>
+          <select id="country" name="country">
+            <option value="all">Все страны</option>
+            <option value="china">Китай</option>
+            <option value="korea">Корея</option>
+            <option value="japan">Япония</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" placeholder="Марка/модель, год, пожелания"></textarea>
+        </div>
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="agree" name="agree" required />
+          <label for="agree" style="margin:0; font-weight:normal;">Согласен на обработку персональных данных</label>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 QWEEN AUTO. Авто из Азии под ключ.</p>
+      <p style="margin-top:0.5rem; font-size:0.85rem;">
+        <a href="#" style="color:#777; text-decoration:underline;">Политика конфиденциальности</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
+
